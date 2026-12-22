@@ -1204,6 +1204,47 @@ button {
   margin-top: 2px;
 }
 
+.parts-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.part-badge.custom {
+  background: var(--cyan-soft);
+  color: var(--cyan);
+}
+
+.part-stores {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.part-stores-label {
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.part-store-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(214, 238, 240, 0.14);
+  padding-bottom: 1px;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.part-store-link:hover {
+  color: var(--cyan);
+  border-bottom-color: var(--cyan);
+}
+
 .part-swap-select {
   width: 100%;
   background: var(--bg-input);
@@ -1237,6 +1278,38 @@ button {
 .part-price span {
   font-size: 11px;
   color: var(--text-muted);
+}
+
+.price-edit-wrap {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-input);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 0 7px;
+  margin-bottom: 2px;
+  max-width: 112px;
+}
+
+.price-edit-sym {
+  font-size: 12px;
+  color: var(--cyan);
+  margin-right: 4px;
+}
+
+.price-edit-input {
+  width: 100%;
+  min-width: 58px;
+  background: transparent;
+  border: none;
+  padding: 5px 0;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  outline: none;
 }
 
 /* Analytics Split */

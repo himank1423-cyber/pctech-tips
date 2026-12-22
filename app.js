@@ -166,6 +166,45 @@
     }
   };
 
+  const OVERRIDES_KEY = 'pctech_price_overrides_v1';
+  const STORES = {
+    INR: [
+      { name: 'Amazon.in', url: (q) => `https://www.amazon.in/s?k=${q}` },
+      { name: 'Flipkart', url: (q) => `https://www.flipkart.com/search?q=${q}` },
+      { name: 'MDComputers', url: (q) => `https://mdcomputers.in/?route=product/search&search=${q}` },
+      { name: 'Vedant', url: (q) => `https://www.vedantcomputers.com/index.php?route=product/search&search=${q}` },
+      { name: 'PrimeABGB', url: (q) => `https://www.primeabgb.com/?s=${q}&post_type=product` }
+    ],
+    USD: [
+      { name: 'Amazon', url: (q) => `https://www.amazon.com/s?k=${q}` },
+      { name: 'Newegg', url: (q) => `https://www.newegg.com/p/pl?d=${q}` },
+      { name: 'B&H', url: (q) => `https://www.bhphotovideo.com/c/search?q=${q}` },
+      { name: 'PCPartPicker', url: (q) => `https://pcpartpicker.com/search/?q=${q}` }
+    ],
+    EUR: [
+      { name: 'Amazon.de', url: (q) => `https://www.amazon.de/s?k=${q}` },
+      { name: 'Alternate', url: (q) => `https://www.alternate.de/listing.xhtml?q=${q}` },
+      { name: 'PCPartPicker EU', url: (q) => `https://de.pcpartpicker.com/search/?q=${q}` }
+    ]
+  };
+
+  function loadPriceOverrides() {
+    try {
+      const raw = localStorage.getItem(OVERRIDES_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function savePriceOverrides(overrides) {
+    try {
+      localStorage.setItem(OVERRIDES_KEY, JSON.stringify(overrides));
+    } catch { /* ignore storage restrictions */ }
+  }
+
   /* ---------- Currency Formatting ---------- */
   const state = {
     currency: 'INR',
@@ -173,8 +212,41 @@
     purpose: 'gaming',
     suggestion: '',
     currentBuild: null,
-    locks: {}
+    locks: {},
+    editPrices: false,
+    priceOverrides: loadPriceOverrides()
   };
+
+  function getPrice(part) {
+    if (!part) return 0;
+    const custom = state.priceOverrides[part.id];
+    return typeof custom === 'number' && custom >= 0 ? custom : part.price;
+  }
+
+  function hasCustomPrice(part) {
+    return Boolean(part && typeof state.priceOverrides[part.id] === 'number');
+  }
+
+  function getSearchQuery(part) {
+    return encodeURIComponent(
+      part.name
+        .split('/')[0]
+        .replace(/\(.*?\)/g, '')
+        .replace(/\bCL\d+(?:\/\d+)?\b/gi, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+    );
+  }
+
+  function buildStoreLinks(part) {
+    if (!part || part.id === 'igpu-only' || part.id === 'cool-stock') return '';
+    const q = getSearchQuery(part);
+    const list = STORES[state.currency] || STORES.INR;
+    const links = list.map(st =>
+      `<a class="part-store-link" href="${st.url(q)}" target="_blank" rel="noopener noreferrer">${escapeHtml(st.name)}</a>`
+    ).join('');
+    return `<div class="part-stores"><span class="part-stores-label">Check price:</span>${links}</div>`;
+  }
 
   function formatMoney(inr, currency = state.currency) {
     const cfg = CURRENCIES[currency] || CURRENCIES.INR;
@@ -328,10 +400,10 @@
 
   function pickClosestUnder(list, targetPrice, fallbackFirst = true) {
     if (!list.length) return null;
-    const sorted = [...list].sort((a, b) => a.price - b.price);
+    const sorted = [...list].sort((a, b) => getPrice(a) - getPrice(b));
     let pick = null;
     for (const item of sorted) {
-      if (item.price <= targetPrice * 1.03) pick = item;
+      if (getPrice(item) <= targetPrice * 1.03) pick = item;
     }
     return pick || (fallbackFirst ? sorted[0] : sorted[sorted.length - 1]);
   }
@@ -350,7 +422,7 @@
     for (const [k, part] of Object.entries(parsed.locked)) {
       chosen[k] = part;
       lockedFlags[k] = true;
-      remaining -= part.price;
+      remaining -= getPrice(part);
     }
 
     // Track platform preference from locks
@@ -367,7 +439,7 @@
       requiredSocket = chosen.cpu.socket;
       delete chosen.mobo;
       delete lockedFlags.mobo;
-      remaining = budgetInr - Object.values(chosen).reduce((s, p) => s + p.price, 0);
+      remaining = budgetInr - Object.values(chosen).reduce((s, p) => s + getPrice(p), 0);
     }
 
     // Handle Office & Study GPU decision
@@ -501,7 +573,7 @@
     if (!chosen.psu) {
       let pool = DB.psu.filter(p => p.watts >= minPsuWatts);
       if (!pool.length) pool = [DB.psu[DB.psu.length - 1]];
-      chosen.psu = pickClosestUnder(pool, Math.max(pool[0].price, allocBudget('psu')));
+      chosen.psu = pickClosestUnder(pool, Math.max(getPrice(pool[0]), allocBudget('psu')));
     } else if (chosen.psu.watts < minPsuWatts) {
       alerts.push({
         type: 'warn',
@@ -525,7 +597,7 @@
 
     // 9. Smart Budget Trim Pass: step down unlocked parts if total creeps above target budget
     const trimOrder = ['gpu', 'pcCase', 'storage', 'cooler', 'mobo', 'ram', 'cpu'];
-    const currentSum = () => Object.values(chosen).reduce((s, p) => s + p.price, 0);
+    const currentSum = () => Object.values(chosen).reduce((s, p) => s + getPrice(p), 0);
     let safety = 0;
     while (currentSum() > budgetInr * 1.03 && safety < 16) {
       safety++;
@@ -533,18 +605,19 @@
       for (const slot of trimOrder) {
         if (lockedFlags[slot]) continue;
         const curr = chosen[slot];
+        const currPrice = getPrice(curr);
         let candidates = [];
-        if (slot === 'gpu') candidates = DB.gpu.filter(g => g.price < curr.price && (g.id !== 'igpu-only' || chosen.cpu.igpu));
-        else if (slot === 'cpu') candidates = DB.cpu.filter(c => c.socket === chosen.mobo.socket && c.price < curr.price && (chosen.gpu.id !== 'igpu-only' || c.igpu));
-        else if (slot === 'mobo') candidates = DB.mobo.filter(m => m.socket === chosen.cpu.socket && m.ddr === chosen.ram.ddr && m.price < curr.price);
-        else if (slot === 'ram') candidates = DB.ram.filter(r => r.ddr === chosen.mobo.ddr && r.price < curr.price);
-        else if (slot === 'cooler') candidates = DB.cooler.filter(c => c.maxTdp >= chosen.cpu.tdp && c.price < curr.price);
-        else if (slot === 'pcCase') candidates = DB.pcCase.filter(c => c.price < curr.price && (!parsed.prefs.style || c.style === parsed.prefs.style));
-        else candidates = DB[slot].filter(item => item.price < curr.price);
+        if (slot === 'gpu') candidates = DB.gpu.filter(g => getPrice(g) < currPrice && (g.id !== 'igpu-only' || chosen.cpu.igpu));
+        else if (slot === 'cpu') candidates = DB.cpu.filter(c => c.socket === chosen.mobo.socket && getPrice(c) < currPrice && (chosen.gpu.id !== 'igpu-only' || c.igpu));
+        else if (slot === 'mobo') candidates = DB.mobo.filter(m => m.socket === chosen.cpu.socket && m.ddr === chosen.ram.ddr && getPrice(m) < currPrice);
+        else if (slot === 'ram') candidates = DB.ram.filter(r => r.ddr === chosen.mobo.ddr && getPrice(r) < currPrice);
+        else if (slot === 'cooler') candidates = DB.cooler.filter(c => c.maxTdp >= chosen.cpu.tdp && getPrice(c) < currPrice);
+        else if (slot === 'pcCase') candidates = DB.pcCase.filter(c => getPrice(c) < currPrice && (!parsed.prefs.style || c.style === parsed.prefs.style));
+        else candidates = DB[slot].filter(item => getPrice(item) < currPrice);
 
         if (candidates.length) {
           // Pick the highest-priced step strictly below current so we don't plummet unnecessarily
-          candidates.sort((a, b) => b.price - a.price);
+          candidates.sort((a, b) => getPrice(b) - getPrice(a));
           chosen[slot] = candidates[0];
           trimmed = true;
           break;
@@ -583,7 +656,7 @@
     }
 
     if (chosen.cpu.id === 'r7-7800x3d' || chosen.cpu.id === 'r7-9800x3d') {
-      if (chosen.gpu.price < 58000 && chosen.gpu.id !== 'igpu-only') {
+      if (getPrice(chosen.gpu) < 58000 && chosen.gpu.id !== 'igpu-only') {
         alerts.push({
           type: 'warn',
           tag: 'Balance Tip',
@@ -606,7 +679,7 @@
   /* ---------- Compute Telemetry & Analytics ---------- */
   function computeMetrics(build) {
     const p = build.parts;
-    const total = Object.values(p).reduce((s, item) => s + item.price, 0);
+    const total = Object.values(p).reduce((s, item) => s + getPrice(item), 0);
     const estWatts = Math.round((p.cpu.tdp + p.gpu.tdp + 85) * 1.1);
     const psuLoadPct = Math.min(99, Math.round((estWatts / p.psu.watts) * 100));
 
@@ -621,11 +694,11 @@
     const upgradePath = p.cpu.socket === 'AM5' ? 96 : p.cpu.socket === 'LGA1700' ? (p.mobo.ddr === 'DDR5' ? 76 : 64) : 54;
 
     const alloc = [
-      { label: 'GPU', value: p.gpu.price, color: '#5CC4CE' },
-      { label: 'CPU', value: p.cpu.price, color: '#E8A87C' },
-      { label: 'Platform (Mobo)', value: p.mobo.price, color: '#87B2C4' },
-      { label: 'RAM + SSD', value: p.ram.price + p.storage.price, color: '#CBE4E7' },
-      { label: 'PSU / Cool / Case', value: p.psu.price + p.cooler.price + p.pcCase.price, color: '#5A6D75' }
+      { label: 'GPU', value: getPrice(p.gpu), color: '#5CC4CE' },
+      { label: 'CPU', value: getPrice(p.cpu), color: '#E8A87C' },
+      { label: 'Platform (Mobo)', value: getPrice(p.mobo), color: '#87B2C4' },
+      { label: 'RAM + SSD', value: getPrice(p.ram) + getPrice(p.storage), color: '#CBE4E7' },
+      { label: 'PSU / Cool / Case', value: getPrice(p.psu) + getPrice(p.cooler) + getPrice(p.pcCase), color: '#5A6D75' }
     ];
 
     return { total, estWatts, psuLoadPct, g1080, g1440, editing, dev, upgradePath, alloc };
@@ -664,18 +737,12 @@
     { key: 'ram', label: 'Memory', why: (p) => `${p.gb}GB ${p.ddr} dual-band headroom` },
     { key: 'storage', label: 'Storage', why: (p) => 'Fast Gen4 NVMe boot & project loads' },
     { key: 'psu', label: 'Power Supply', why: (p) => `${p.watts}W rated for stable headroom` },
-    { key: 'cooler', label: 'Cooler', why: (p) => p.price === 0 ? 'Included box cooler saves budget' : `Rated up to ${p.maxTdp}W TDP` },
+    { key: 'cooler', label: 'Cooler', why: (p) => getPrice(p) === 0 ? 'Included box cooler saves budget' : `Rated up to ${p.maxTdp}W TDP` },
     { key: 'pcCase', label: 'Case', why: (p) => 'High-airflow clean cable layout' }
   ];
 
-  function renderBuild() {
-    const build = state.currentBuild;
-    if (!build) return;
+  function updateSummaryAndAnalytics(build) {
     const m = computeMetrics(build);
-
-    document.getElementById('buildArchetype').textContent = `${PURPOSES[build.purposeKey].label} · ${build.parts.cpu.socket} / ${build.parts.mobo.ddr}`;
-    document.getElementById('buildTitle').textContent = build.archetype;
-    document.getElementById('buildNote').textContent = build.note;
     document.getElementById('buildTotal').textContent = formatMoney(m.total);
 
     const deltaEl = document.getElementById('buildDelta');
@@ -687,6 +754,57 @@
       deltaEl.textContent = `${formatMoney(Math.abs(diff))} over budget`;
       deltaEl.className = 'build-delta over';
     }
+
+    // Budget Allocation Stacked Bar
+    document.getElementById('allocBar').innerHTML = m.alloc.map(a => {
+      const pct = m.total > 0 ? Math.max(0, (a.value / m.total) * 100) : 0;
+      return `<div class="alloc-seg" style="width:${pct.toFixed(1)}%;background:${a.color}" title="${a.label}: ${Math.round(pct)}%"></div>`;
+    }).join('');
+
+    document.getElementById('allocLegend').innerHTML = m.alloc.map(a => {
+      const pct = m.total > 0 ? Math.round((a.value / m.total) * 100) : 0;
+      return `
+        <div class="alloc-item">
+          <span class="alloc-item-left"><span class="alloc-dot" style="background:${a.color}"></span>${a.label}</span>
+          <span class="alloc-pct">${pct}%</span>
+        </div>
+      `;
+    }).join('');
+
+    // Refresh share % tags next to each row without tearing down focused inputs
+    document.querySelectorAll('#partsRows .part-share').forEach(span => {
+      const part = build.parts[span.dataset.slot];
+      const share = m.total > 0 ? Math.round((getPrice(part) / m.total) * 100) : 0;
+      span.textContent = `${share}% of build`;
+    });
+
+    // Manage Prices toolbar state
+    const resetPricesBtn = document.getElementById('resetPricesBtn');
+    const toggleBtn = document.getElementById('togglePriceEditBtn');
+    if (resetPricesBtn) resetPricesBtn.hidden = Object.keys(state.priceOverrides).length === 0;
+    if (toggleBtn) {
+      toggleBtn.classList.toggle('active', state.editPrices);
+      toggleBtn.setAttribute('aria-pressed', String(state.editPrices));
+      toggleBtn.textContent = state.editPrices ? 'Done Editing' : 'Manage Prices';
+    }
+
+    // Pre-fill Mailto action with current build
+    const emailBtn = document.getElementById('emailBuildBtn');
+    const subject = encodeURIComponent(`PC Build Review Request — ${formatMoney(build.budgetInr)} (${PURPOSES[build.purposeKey].label})`);
+    const body = encodeURIComponent(formatBuildText(build, m));
+    emailBtn.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    return m;
+  }
+
+  function renderBuild() {
+    const build = state.currentBuild;
+    if (!build) return;
+    const m = computeMetrics(build);
+    const cfg = CURRENCIES[state.currency] || CURRENCIES.INR;
+
+    document.getElementById('buildArchetype').textContent = `${PURPOSES[build.purposeKey].label} · ${build.parts.cpu.socket} / ${build.parts.mobo.ddr}`;
+    document.getElementById('buildTitle').textContent = build.archetype;
+    document.getElementById('buildNote').textContent = build.note;
 
     // Alerts
     const alertsEl = document.getElementById('buildAlerts');
@@ -709,9 +827,13 @@
     const listEl = document.getElementById('partsRows');
     listEl.innerHTML = PART_META.map(meta => {
       const part = build.parts[meta.key];
-      const share = m.total > 0 ? Math.round((part.price / m.total) * 100) : 0;
+      const effPrice = getPrice(part);
+      const displayVal = Math.round(effPrice / cfg.rate);
+      const share = m.total > 0 ? Math.round((effPrice / m.total) * 100) : 0;
       const isLocked = Boolean(build.lockedFlags[meta.key]);
+      const isCustom = hasCustomPrice(part);
       const options = getSwapOptions(meta.key, build);
+      const canEdit = part.id !== 'igpu-only';
       return `
         <div class="part-row">
           <div class="part-cat">${meta.label}</div>
@@ -719,16 +841,20 @@
             <div class="part-name-line">
               <span class="part-name">${escapeHtml(part.name)}</span>
               ${isLocked ? '<span class="part-badge">Your Pick</span>' : ''}
+              ${isCustom ? '<span class="part-badge custom">Custom Price</span>' : ''}
             </div>
             <div class="part-spec">${escapeHtml(part.spec)}</div>
             <div class="part-why">${escapeHtml(isLocked ? 'Locked from your suggestion' : meta.why(part))}</div>
+            ${buildStoreLinks(part)}
           </div>
           <select class="part-swap-select" data-slot="${meta.key}" aria-label="Swap ${meta.label}">
-            ${options.map(opt => `<option value="${opt.id}" ${opt.id === part.id ? 'selected' : ''}>${escapeHtml(truncate(opt.name, 26))} (${formatMoney(opt.price)})</option>`).join('')}
+            ${options.map(opt => `<option value="${opt.id}" ${opt.id === part.id ? 'selected' : ''}>${escapeHtml(truncate(opt.name, 26))} (${formatMoney(getPrice(opt))})</option>`).join('')}
           </select>
           <div class="part-price">
-            <strong>${part.price === 0 ? 'Included' : formatMoney(part.price)}</strong>
-            <span>${share}% of build</span>
+            ${state.editPrices && canEdit
+              ? `<div class="price-edit-wrap"><span class="price-edit-sym">${cfg.symbol}</span><input type="number" class="price-edit-input" data-part-id="${part.id}" data-slot="${meta.key}" min="0" step="${state.currency === 'INR' ? 100 : 1}" value="${displayVal}" aria-label="Custom price for ${escapeHtml(part.name)}" /></div>`
+              : `<strong>${effPrice === 0 ? 'Included' : formatMoney(effPrice)}</strong>`}
+            <span class="part-share" data-slot="${meta.key}">${share}% of build</span>
           </div>
         </div>
       `;
@@ -757,21 +883,18 @@
       });
     });
 
-    // Budget Allocation Stacked Bar
-    document.getElementById('allocBar').innerHTML = m.alloc.map(a => {
-      const pct = m.total > 0 ? Math.max(0, (a.value / m.total) * 100) : 0;
-      return `<div class="alloc-seg" style="width:${pct.toFixed(1)}%;background:${a.color}" title="${a.label}: ${Math.round(pct)}%"></div>`;
-    }).join('');
-
-    document.getElementById('allocLegend').innerHTML = m.alloc.map(a => {
-      const pct = m.total > 0 ? Math.round((a.value / m.total) * 100) : 0;
-      return `
-        <div class="alloc-item">
-          <span class="alloc-item-left"><span class="alloc-dot" style="background:${a.color}"></span>${a.label}</span>
-          <span class="alloc-pct">${pct}%</span>
-        </div>
-      `;
-    }).join('');
+    // Wire live inline price inputs
+    listEl.querySelectorAll('.price-edit-input').forEach(inp => {
+      inp.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        const partId = e.target.dataset.partId;
+        if (isNaN(val) || val < 0) return;
+        const inrVal = Math.round(val * cfg.rate);
+        state.priceOverrides[partId] = inrVal;
+        savePriceOverrides(state.priceOverrides);
+        updateSummaryAndAnalytics(build);
+      });
+    });
 
     // Performance Profile Bars
     const perfData = [
@@ -793,11 +916,7 @@
       </div>
     `).join('');
 
-    // Pre-fill Mailto action with current build
-    const emailBtn = document.getElementById('emailBuildBtn');
-    const subject = encodeURIComponent(`PC Build Review Request — ${formatMoney(build.budgetInr)} (${PURPOSES[build.purposeKey].label})`);
-    const body = encodeURIComponent(formatBuildText(build, m));
-    emailBtn.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    updateSummaryAndAnalytics(build);
   }
 
   function formatBuildText(build, metrics) {
@@ -814,10 +933,12 @@
       `Components:`,
       ...PART_META.map(meta => {
         const pt = build.parts[meta.key];
-        return `- ${meta.label.padEnd(12)}: ${pt.name} (${pt.price === 0 ? 'Included' : formatMoney(pt.price)})`;
+        const eff = getPrice(pt);
+        const tag = hasCustomPrice(pt) ? ' [custom]' : '';
+        return `- ${meta.label.padEnd(12)}: ${pt.name} (${eff === 0 ? 'Included' : formatMoney(eff)})${tag}`;
       }),
       ``,
-      `Prices are approximate retail estimates. Verify live street pricing before ordering.`,
+      `Base prices are Dec 2026 Indian street estimates. Verify live pricing on Amazon, Flipkart, MDComputers, Vedant, or PrimeABGB.`,
       `Sent via pc·tech_tips Build Studio (@pctech_tips)`
     ].filter(line => line !== null);
     return lines.join('\n');
@@ -992,6 +1113,26 @@
       syncBudgetControls();
       runRecommendation();
       showToast('Build studio reset');
+    });
+
+    // Manage / Reset live store prices
+    document.getElementById('togglePriceEditBtn').addEventListener('click', () => {
+      state.editPrices = !state.editPrices;
+      renderBuild();
+      if (state.editPrices) {
+        const first = document.querySelector('#partsRows .price-edit-input');
+        if (first) first.focus();
+        showToast('Enter live prices from Amazon, Flipkart, or other stores');
+      } else {
+        showToast('Saved custom prices locally');
+      }
+    });
+
+    document.getElementById('resetPricesBtn').addEventListener('click', () => {
+      state.priceOverrides = {};
+      savePriceOverrides({});
+      runRecommendation();
+      showToast('Restored default Dec 2026 prices');
     });
 
     // Copy build button
