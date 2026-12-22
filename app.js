@@ -18,26 +18,26 @@
   };
   const CONTACT_EMAIL = 'pctechtips26@gmail.com';
 
-  /* ---------- Hardware Catalog (Dec 2026 INR retail street estimates) ---------- */
+  /* ---------- Hardware Catalog (Amazon.in Q3–Q4 2026 snapshots + Dec 2026 INR retail fallbacks) ---------- */
   const DB = {
     cpu: [
       { id: 'r3-3200g', name: 'AMD Ryzen 3 3200G', socket: 'AM4', ddr: 'DDR4', igpu: true, tdp: 65, price: 6500, score: { game: 22, multi: 20, ai: 18 }, spec: '4C / 4T · Vega 8 iGPU · 65W', keywords: ['ryzen 3', '3200g', 'igpu'] },
-      { id: 'i3-12100f', name: 'Intel Core i3-12100F', socket: 'LGA1700', ddr: 'DDR4', igpu: false, tdp: 65, price: 10500, score: { game: 46, multi: 36, ai: 32 }, spec: '4C / 8T · Up to 4.3 GHz · 65W', keywords: ['i3', '12100', '12100f', 'intel'] },
+      { id: 'i3-12100f', name: 'Intel Core i3-12100F', socket: 'LGA1700', ddr: 'DDR4', igpu: false, tdp: 65, price: 12189, score: { game: 46, multi: 36, ai: 32 }, spec: '4C / 8T · Up to 4.3 GHz · 65W', keywords: ['i3', '12100', '12100f', 'intel'] },
       { id: 'r5-5500', name: 'AMD Ryzen 5 5500', socket: 'AM4', ddr: 'DDR4', igpu: false, tdp: 65, price: 10700, score: { game: 48, multi: 46, ai: 40 }, spec: '6C / 12T · Up to 4.2 GHz · 65W', keywords: ['ryzen 5', '5500', 'amd'] },
       { id: 'r5-5600g', name: 'AMD Ryzen 5 5600G', socket: 'AM4', ddr: 'DDR4', igpu: true, tdp: 65, price: 13500, score: { game: 44, multi: 50, ai: 44 }, spec: '6C / 12T · Vega 7 iGPU · 65W', keywords: ['ryzen 5', '5600g', 'apu', 'igpu'] },
-      { id: 'r5-5600', name: 'AMD Ryzen 5 5600', socket: 'AM4', ddr: 'DDR4', igpu: false, tdp: 65, price: 13000, score: { game: 60, multi: 54, ai: 48 }, spec: '6C / 12T · 32MB L3 Cache · 65W', keywords: ['ryzen 5', '5600', 'amd'] },
-      { id: 'i5-12400f', name: 'Intel Core i5-12400F', socket: 'LGA1700', ddr: 'DDR4', igpu: false, tdp: 65, price: 13700, score: { game: 62, multi: 56, ai: 50 }, spec: '6C / 12T · Up to 4.4 GHz · 65W', keywords: ['i5', '12400', '12400f', 'intel'] },
+      { id: 'r5-5600', name: 'AMD Ryzen 5 5600', socket: 'AM4', ddr: 'DDR4', igpu: false, tdp: 65, price: 13729, score: { game: 60, multi: 54, ai: 48 }, spec: '6C / 12T · 32MB L3 Cache · 65W', keywords: ['ryzen 5', '5600', 'amd'] },
+      { id: 'i5-12400f', name: 'Intel Core i5-12400F', socket: 'LGA1700', ddr: 'DDR4', igpu: false, tdp: 65, price: 15049, score: { game: 62, multi: 56, ai: 50 }, spec: '6C / 12T · Up to 4.4 GHz · 65W', keywords: ['i5', '12400', '12400f', 'intel'] },
       { id: 'i5-12400', name: 'Intel Core i5-12400', socket: 'LGA1700', ddr: 'DDR4', igpu: true, tdp: 65, price: 21100, score: { game: 62, multi: 58, ai: 52 }, spec: '6C / 12T · UHD 730 iGPU · QuickSync', keywords: ['i5', '12400', 'quicksync', 'intel'] },
-      { id: 'r5-8500g', name: 'AMD Ryzen 5 8500G', socket: 'AM5', ddr: 'DDR5', igpu: true, tdp: 65, price: 14900, score: { game: 58, multi: 60, ai: 58 }, spec: '6C / 12T · Radeon 740M iGPU · AM5', keywords: ['ryzen 5', '8500g', 'am5', 'igpu'] },
-      { id: 'i5-14400f', name: 'Intel Core i5-14400F', socket: 'LGA1700', ddr: 'DDR5', igpu: false, tdp: 95, price: 19000, score: { game: 72, multi: 72, ai: 68 }, spec: '10C (6P+4E) / 16T · Up to 4.7 GHz', keywords: ['i5', '14400', '14400f', '14th gen', 'intel'] },
+      { id: 'r5-8500g', name: 'AMD Ryzen 5 8500G', socket: 'AM5', ddr: 'DDR5', igpu: true, tdp: 65, price: 15350, score: { game: 58, multi: 60, ai: 58 }, spec: '6C / 12T · Radeon 740M iGPU · AM5', keywords: ['ryzen 5', '8500g', 'am5', 'igpu'] },
+      { id: 'i5-14400f', name: 'Intel Core i5-14400F', socket: 'LGA1700', ddr: 'DDR5', igpu: false, tdp: 95, price: 18400, score: { game: 72, multi: 72, ai: 68 }, spec: '10C (6P+4E) / 16T · Up to 4.7 GHz', keywords: ['i5', '14400', '14400f', '14th gen', 'intel'] },
       { id: 'i5-13500', name: 'Intel Core i5-13500', socket: 'LGA1700', ddr: 'DDR5', igpu: true, tdp: 105, price: 23500, score: { game: 74, multi: 80, ai: 74 }, spec: '14C (6P+8E) / 20T · UHD 770 QuickSync', keywords: ['i5', '13500', 'quicksync', 'intel'] },
-      { id: 'r5-7600', name: 'AMD Ryzen 5 7600', socket: 'AM5', ddr: 'DDR5', igpu: true, tdp: 65, price: 18500, score: { game: 79, multi: 68, ai: 65 }, spec: '6C / 12T · Zen 4 · AM5 Upgrade Path', keywords: ['ryzen 5', '7600', 'am5', 'amd'] },
-      { id: 'r5-9600x', name: 'AMD Ryzen 5 9600X', socket: 'AM5', ddr: 'DDR5', igpu: true, tdp: 65, price: 19100, score: { game: 86, multi: 75, ai: 74 }, spec: '6C / 12T · Zen 5 · Up to 5.4 GHz', keywords: ['ryzen 5', '9600x', '9600', 'zen 5', 'am5'] },
+      { id: 'r5-7600', name: 'AMD Ryzen 5 7600', socket: 'AM5', ddr: 'DDR5', igpu: true, tdp: 65, price: 23269, score: { game: 79, multi: 68, ai: 65 }, spec: '6C / 12T · Zen 4 · AM5 Upgrade Path', keywords: ['ryzen 5', '7600', 'am5', 'amd'] },
+      { id: 'r5-9600x', name: 'AMD Ryzen 5 9600X', socket: 'AM5', ddr: 'DDR5', igpu: true, tdp: 65, price: 25499, score: { game: 86, multi: 75, ai: 74 }, spec: '6C / 12T · Zen 5 · Up to 5.4 GHz', keywords: ['ryzen 5', '9600x', '9600', 'zen 5', 'am5'] },
       { id: 'r7-7700', name: 'AMD Ryzen 7 7700', socket: 'AM5', ddr: 'DDR5', igpu: true, tdp: 65, price: 28800, score: { game: 84, multi: 86, ai: 82 }, spec: '8C / 16T · Zen 4 · 65W Efficiency', keywords: ['ryzen 7', '7700', 'am5', 'amd'] },
-      { id: 'i5-14600k', name: 'Intel Core i5-14600K', socket: 'LGA1700', ddr: 'DDR5', igpu: true, tdp: 150, price: 28400, score: { game: 87, multi: 90, ai: 84 }, spec: '14C (6P+8E) / 20T · Up to 5.3 GHz', keywords: ['i5', '14600k', '14600', 'intel'] },
-      { id: 'i7-14700k', name: 'Intel Core i7-14700K', socket: 'LGA1700', ddr: 'DDR5', igpu: true, tdp: 195, price: 43300, score: { game: 91, multi: 97, ai: 93 }, spec: '20C (8P+12E) / 28T · QuickSync Studio', keywords: ['i7', '14700k', '14700', 'intel'] },
-      { id: 'r7-7800x3d', name: 'AMD Ryzen 7 7800X3D', socket: 'AM5', ddr: 'DDR5', igpu: true, tdp: 120, price: 39200, score: { game: 98, multi: 82, ai: 80 }, spec: '8C / 16T · 96MB 3D V-Cache · Gaming King', keywords: ['7800x3d', 'x3d', 'ryzen 7', 'am5'] },
-      { id: 'r7-9800x3d', name: 'AMD Ryzen 7 9800X3D', socket: 'AM5', ddr: 'DDR5', igpu: true, tdp: 120, price: 45500, score: { game: 100, multi: 88, ai: 86 }, spec: '8C / 16T · 2nd-Gen 3D V-Cache · Zen 5', keywords: ['9800x3d', 'x3d', 'ryzen 7', 'am5'] },
+      { id: 'i5-14600k', name: 'Intel Core i5-14600K', socket: 'LGA1700', ddr: 'DDR5', igpu: true, tdp: 150, price: 29499, score: { game: 87, multi: 90, ai: 84 }, spec: '14C (6P+8E) / 20T · Up to 5.3 GHz', keywords: ['i5', '14600k', '14600', 'intel'] },
+      { id: 'i7-14700k', name: 'Intel Core i7-14700K', socket: 'LGA1700', ddr: 'DDR5', igpu: true, tdp: 195, price: 46290, score: { game: 91, multi: 97, ai: 93 }, spec: '20C (8P+12E) / 28T · QuickSync Studio', keywords: ['i7', '14700k', '14700', 'intel'] },
+      { id: 'r7-7800x3d', name: 'AMD Ryzen 7 7800X3D', socket: 'AM5', ddr: 'DDR5', igpu: true, tdp: 120, price: 48999, score: { game: 98, multi: 82, ai: 80 }, spec: '8C / 16T · 96MB 3D V-Cache · Gaming King', keywords: ['7800x3d', 'x3d', 'ryzen 7', 'am5'] },
+      { id: 'r7-9800x3d', name: 'AMD Ryzen 7 9800X3D', socket: 'AM5', ddr: 'DDR5', igpu: true, tdp: 120, price: 55889, score: { game: 100, multi: 88, ai: 86 }, spec: '8C / 16T · 2nd-Gen 3D V-Cache · Zen 5', keywords: ['9800x3d', 'x3d', 'ryzen 7', 'am5'] },
       { id: 'r9-9900x', name: 'AMD Ryzen 9 9900X', socket: 'AM5', ddr: 'DDR5', igpu: true, tdp: 120, price: 40200, score: { game: 90, multi: 98, ai: 96 }, spec: '12C / 24T · Zen 5 · Creator & Dev Power', keywords: ['ryzen 9', '9900x', '9900', 'am5'] },
       { id: 'r9-9950x', name: 'AMD Ryzen 9 9950X', socket: 'AM5', ddr: 'DDR5', igpu: true, tdp: 170, price: 57700, score: { game: 92, multi: 100, ai: 100 }, spec: '16C / 32T · Zen 5 Flagship · 170W', keywords: ['ryzen 9', '9950x', '9950', 'am5'] }
     ],
@@ -45,61 +45,61 @@
     gpu: [
       { id: 'igpu-only', name: 'Integrated Graphics (CPU iGPU)', brand: 'iGPU', vram: 0, tdp: 0, price: 0, score: { g1080: 18, g1440: 6, render: 16, ai: 12 }, spec: 'Uses CPU graphics · Upgradeable later', keywords: ['integrated', 'igpu', 'no gpu', 'without gpu'] },
       { id: 'rx-6600', name: 'AMD Radeon RX 6600 8GB', brand: 'AMD', vram: 8, tdp: 132, price: 20200, score: { g1080: 56, g1440: 34, render: 38, ai: 32 }, spec: '8GB GDDR6 · Great 1080p Value · Limited stock', keywords: ['rx 6600', '6600', 'radeon', 'amd'] },
-      { id: 'rtx-3050', name: 'NVIDIA GeForce RTX 3050 6GB', brand: 'NVIDIA', vram: 6, tdp: 70, price: 27600, score: { g1080: 42, g1440: 22, render: 40, ai: 36 }, spec: '6GB GDDR6 · Low Power · CUDA & NVENC', keywords: ['rtx 3050', '3050', 'nvidia'] },
+      { id: 'rtx-3050', name: 'NVIDIA GeForce RTX 3050 6GB', brand: 'NVIDIA', vram: 6, tdp: 70, price: 29299, score: { g1080: 42, g1440: 22, render: 40, ai: 36 }, spec: '6GB GDDR6 · Low Power · CUDA & NVENC', keywords: ['rtx 3050', '3050', 'nvidia'] },
       { id: 'rx-7600', name: 'AMD Radeon RX 7600 8GB', brand: 'AMD', vram: 8, tdp: 165, price: 42200, score: { g1080: 71, g1440: 48, render: 50, ai: 45 }, spec: '8GB GDDR6 · Strong 1080p Raster Value', keywords: ['rx 7600', '7600', 'radeon', 'amd'] },
-      { id: 'rtx-3060-12', name: 'NVIDIA GeForce RTX 3060 12GB', brand: 'NVIDIA', vram: 12, tdp: 170, price: 51500, score: { g1080: 62, g1440: 42, render: 62, ai: 66 }, spec: '12GB GDDR6 · Budget AI/ML & Editing Pick', keywords: ['rtx 3060', '3060', '12gb', 'nvidia'] },
+      { id: 'rtx-3060-12', name: 'NVIDIA GeForce RTX 3060 12GB', brand: 'NVIDIA', vram: 12, tdp: 170, price: 59990, score: { g1080: 62, g1440: 42, render: 62, ai: 66 }, spec: '12GB GDDR6 · Budget AI/ML & Editing Pick', keywords: ['rtx 3060', '3060', '12gb', 'nvidia'] },
       { id: 'rtx-4060', name: 'NVIDIA GeForce RTX 4060 8GB', brand: 'NVIDIA', vram: 8, tdp: 115, price: 52000, score: { g1080: 74, g1440: 52, render: 66, ai: 62 }, spec: '8GB GDDR6 · DLSS 3 · Older stock estimate', keywords: ['rtx 4060', '4060', 'nvidia'] },
-      { id: 'rtx-5060', name: 'NVIDIA GeForce RTX 5060 8GB', brand: 'NVIDIA', vram: 8, tdp: 145, price: 57100, score: { g1080: 86, g1440: 68, render: 76, ai: 72 }, spec: '8GB GDDR7 · Blackwell · DLSS 4', keywords: ['rtx 5060', '5060', 'nvidia'] },
+      { id: 'rtx-5060', name: 'NVIDIA GeForce RTX 5060 8GB', brand: 'NVIDIA', vram: 8, tdp: 145, price: 57558, score: { g1080: 86, g1440: 68, render: 76, ai: 72 }, spec: '8GB GDDR7 · Blackwell · DLSS 4', keywords: ['rtx 5060', '5060', 'nvidia'] },
       { id: 'rtx-4060-ti', name: 'NVIDIA GeForce RTX 4060 Ti 8GB', brand: 'NVIDIA', vram: 8, tdp: 160, price: 64000, score: { g1080: 84, g1440: 66, render: 74, ai: 68 }, spec: '8GB GDDR6 · 1080p Ultra · Older stock est.', keywords: ['rtx 4060 ti', '4060 ti', '4060ti', 'nvidia'] },
       { id: 'rx-7700-xt', name: 'AMD Radeon RX 7700 XT 12GB', brand: 'AMD', vram: 12, tdp: 245, price: 66000, score: { g1080: 88, g1440: 76, render: 66, ai: 58 }, spec: '12GB GDDR6 · Crisp 1440p Gaming Value', keywords: ['rx 7700', '7700 xt', '7700xt', 'radeon'] },
       { id: 'rx-7800-xt', name: 'AMD Radeon RX 7800 XT 16GB', brand: 'AMD', vram: 16, tdp: 263, price: 68900, score: { g1080: 93, g1440: 85, render: 74, ai: 70 }, spec: '16GB GDDR6 · 1440p High-Refresh Value', keywords: ['rx 7800', '7800 xt', '7800xt', 'radeon', 'amd'] },
       { id: 'rtx-4070-super', name: 'NVIDIA GeForce RTX 4070 Super 12GB', brand: 'NVIDIA', vram: 12, tdp: 220, price: 98000, score: { g1080: 95, g1440: 88, render: 89, ai: 84 }, spec: '12GB GDDR6X · Older stock estimate', keywords: ['rtx 4070', '4070 super', '4070', 'nvidia'] },
-      { id: 'rx-9070-xt', name: 'AMD Radeon RX 9070 XT 16GB', brand: 'AMD', vram: 16, tdp: 304, price: 107500, score: { g1080: 98, g1440: 94, render: 84, ai: 80 }, spec: '16GB GDDR6 · RDNA 4 · 1440p/4K Power', keywords: ['rx 9070', '9070 xt', '9070xt', 'radeon'] },
-      { id: 'rtx-5070', name: 'NVIDIA GeForce RTX 5070 12GB', brand: 'NVIDIA', vram: 12, tdp: 250, price: 108800, score: { g1080: 97, g1440: 91, render: 91, ai: 87 }, spec: '12GB GDDR7 · Blackwell · DLSS 4', keywords: ['rtx 5070', '5070', 'nvidia'] },
-      { id: 'rtx-5060-ti-16', name: 'NVIDIA GeForce RTX 5060 Ti 16GB', brand: 'NVIDIA', vram: 16, tdp: 180, price: 113600, score: { g1080: 91, g1440: 81, render: 86, ai: 88 }, spec: '16GB GDDR7 · Creator & Local LLM Sweet Spot', keywords: ['5060 ti', '5060ti', 'rtx 5060 ti', '16gb'] },
-      { id: 'rtx-5070-ti', name: 'NVIDIA GeForce RTX 5070 Ti 16GB', brand: 'NVIDIA', vram: 16, tdp: 300, price: 151000, score: { g1080: 99, g1440: 96, render: 96, ai: 94 }, spec: '16GB GDDR7 · 4K Gaming & Heavy AI/3D', keywords: ['rtx 5070 ti', '5070 ti', '5070ti', '4070 ti'] },
-      { id: 'rtx-5080', name: 'NVIDIA GeForce RTX 5080 16GB', brand: 'NVIDIA', vram: 16, tdp: 360, price: 241200, score: { g1080: 100, g1440: 99, render: 98, ai: 97 }, spec: '16GB GDDR7 · Flagship 4K Studio Card', keywords: ['rtx 5080', '5080', 'rtx 4080', '4080', 'nvidia'] },
-      { id: 'rtx-5090', name: 'NVIDIA GeForce RTX 5090 32GB', brand: 'NVIDIA', vram: 32, tdp: 575, price: 763800, score: { g1080: 100, g1440: 100, render: 100, ai: 100 }, spec: '32GB GDDR7 · Extreme 4K & AI Workstation', keywords: ['rtx 5090', '5090', 'rtx 4090', '4090', 'nvidia'] }
+      { id: 'rx-9070-xt', name: 'AMD Radeon RX 9070 XT 16GB', brand: 'AMD', vram: 16, tdp: 304, price: 105213, score: { g1080: 98, g1440: 94, render: 84, ai: 80 }, spec: '16GB GDDR6 · RDNA 4 · 1440p/4K Power', keywords: ['rx 9070', '9070 xt', '9070xt', 'radeon'] },
+      { id: 'rtx-5070', name: 'NVIDIA GeForce RTX 5070 12GB', brand: 'NVIDIA', vram: 12, tdp: 250, price: 125639, score: { g1080: 97, g1440: 91, render: 91, ai: 87 }, spec: '12GB GDDR7 · Blackwell · DLSS 4', keywords: ['rtx 5070', '5070', 'nvidia'] },
+      { id: 'rtx-5060-ti-16', name: 'NVIDIA GeForce RTX 5060 Ti 16GB', brand: 'NVIDIA', vram: 16, tdp: 180, price: 122899, score: { g1080: 91, g1440: 81, render: 86, ai: 88 }, spec: '16GB GDDR7 · Creator & Local LLM Sweet Spot', keywords: ['5060 ti', '5060ti', 'rtx 5060 ti', '16gb'] },
+      { id: 'rtx-5070-ti', name: 'NVIDIA GeForce RTX 5070 Ti 16GB', brand: 'NVIDIA', vram: 16, tdp: 300, price: 146799, score: { g1080: 99, g1440: 96, render: 96, ai: 94 }, spec: '16GB GDDR7 · 4K Gaming & Heavy AI/3D', keywords: ['rtx 5070 ti', '5070 ti', '5070ti', '4070 ti'] },
+      { id: 'rtx-5080', name: 'NVIDIA GeForce RTX 5080 16GB', brand: 'NVIDIA', vram: 16, tdp: 360, price: 265290, score: { g1080: 100, g1440: 99, render: 98, ai: 97 }, spec: '16GB GDDR7 · Flagship 4K Studio Card', keywords: ['rtx 5080', '5080', 'rtx 4080', '4080', 'nvidia'] },
+      { id: 'rtx-5090', name: 'NVIDIA GeForce RTX 5090 32GB', brand: 'NVIDIA', vram: 32, tdp: 575, price: 759999, score: { g1080: 100, g1440: 100, render: 100, ai: 100 }, spec: '32GB GDDR7 · Extreme 4K & AI Workstation', keywords: ['rtx 5090', '5090', 'rtx 4090', '4090', 'nvidia'] }
     ],
 
     mobo: [
-      { id: 'am4-a520', name: 'Gigabyte A520M K V2', socket: 'AM4', ddr: 'DDR4', tier: 1, price: 5090, spec: 'mATX · AM4 · DDR4 · PCIe 3.0', keywords: ['a520', 'am4'] },
-      { id: 'am4-b550', name: 'Gigabyte B550M DS3H AC R2', socket: 'AM4', ddr: 'DDR4', tier: 2, price: 10200, spec: 'mATX · AM4 · WiFi/BT · Dual M.2', keywords: ['b550', 'wifi', 'am4'] },
+      { id: 'am4-a520', name: 'Gigabyte A520M K V2', socket: 'AM4', ddr: 'DDR4', tier: 1, price: 5240, spec: 'mATX · AM4 · DDR4 · PCIe 3.0', keywords: ['a520', 'am4'] },
+      { id: 'am4-b550', name: 'Gigabyte B550M DS3H', socket: 'AM4', ddr: 'DDR4', tier: 2, price: 9999, spec: 'mATX · AM4 · DDR4 · Dual M.2', keywords: ['b550', 'am4'] },
       { id: 'lga1700-h610', name: 'ASRock H610M-HVS / M.2', socket: 'LGA1700', ddr: 'DDR4', tier: 1, price: 6800, spec: 'mATX · LGA1700 · DDR4 · NVMe', keywords: ['h610', 'lga1700'] },
-      { id: 'lga1700-b760-d4', name: 'ASUS Prime B760M-K D4', socket: 'LGA1700', ddr: 'DDR4', tier: 2, price: 10550, spec: 'mATX · LGA1700 · DDR4 · Dual M.2', keywords: ['b760', 'ddr4', 'lga1700'] },
+      { id: 'lga1700-b760-d4', name: 'ASUS Prime B760M-K D4', socket: 'LGA1700', ddr: 'DDR4', tier: 2, price: 10799, spec: 'mATX · LGA1700 · DDR4 · Dual M.2', keywords: ['b760', 'ddr4', 'lga1700'] },
       { id: 'lga1700-b760-d5', name: 'Gigabyte B760M Gaming WiFi6E DDR5', socket: 'LGA1700', ddr: 'DDR5', tier: 2, price: 12000, spec: 'mATX · LGA1700 · DDR5 · WiFi 6E', keywords: ['b760', 'ddr5', 'lga1700'] },
       { id: 'lga1700-z790', name: 'MSI Z790 Gaming Plus WiFi', socket: 'LGA1700', ddr: 'DDR5', tier: 3, price: 23800, spec: 'ATX · LGA1700 · DDR5 · 4x M.2 Slots', keywords: ['z790', 'atx', 'lga1700'] },
       { id: 'am5-a620', name: 'MSI PRO A620M-E DDR5', socket: 'AM5', ddr: 'DDR5', tier: 1, price: 7800, spec: 'mATX · AM5 · DDR5 · M.2 NVMe', keywords: ['a620', 'am5'] },
       { id: 'am5-b650', name: 'MSI B650M Gaming WiFi', socket: 'AM5', ddr: 'DDR5', tier: 2, price: 10900, spec: 'mATX · AM5 · DDR5 · 2.5G LAN · WiFi', keywords: ['b650', 'wifi', 'am5'] },
-      { id: 'am5-b650-atx', name: 'Gigabyte B650 Aorus Elite AX V2', socket: 'AM5', ddr: 'DDR5', tier: 3, price: 18500, spec: 'ATX · AM5 · PCIe 5.0 M.2 · Robust VRMs', keywords: ['aorus', 'b650 atx', 'b650', 'am5'] },
-      { id: 'am5-x870', name: 'ASUS TUF Gaming X870-Plus WiFi', socket: 'AM5', ddr: 'DDR5', tier: 4, price: 36500, spec: 'ATX · AM5 · USB4 · PCIe 5.0 · WiFi 7', keywords: ['x870', 'x670', 'am5', 'tuf'] }
+      { id: 'am5-b650-atx', name: 'Gigabyte B650 Aorus Elite AX V2', socket: 'AM5', ddr: 'DDR5', tier: 3, price: 22529, spec: 'ATX · AM5 · PCIe 5.0 M.2 · Robust VRMs', keywords: ['aorus', 'b650 atx', 'b650', 'am5'] },
+      { id: 'am5-x870', name: 'MSI X870 Gaming Plus WiFi', socket: 'AM5', ddr: 'DDR5', tier: 4, price: 29520, spec: 'ATX · AM5 · USB4 · PCIe 5.0 · WiFi 7', keywords: ['x870', 'x670', 'am5', 'tuf'] }
     ],
 
     ram: [
       { id: 'd4-8', name: '8GB (1×8GB) DDR4 3200MHz CL16', ddr: 'DDR4', gb: 8, price: 5400, spec: 'Single-channel · Expandable to 16GB', keywords: ['8gb', 'ddr4'] },
-      { id: 'd4-16', name: '16GB (1×16GB) DDR4 3200MHz CL16', ddr: 'DDR4', gb: 16, price: 11000, spec: 'XMP Ready · Add 2nd stick later', keywords: ['16gb', 'ddr4'] },
-      { id: 'd4-32', name: '32GB (2×16GB) DDR4 3200MHz CL16', ddr: 'DDR4', gb: 32, price: 24000, spec: 'Dual-channel Kit · Creator & Multi-tab', keywords: ['32gb', 'ddr4'] },
+      { id: 'd4-16', name: '16GB (1×16GB) DDR4 3200MHz', ddr: 'DDR4', gb: 16, price: 10737, spec: 'ADATA U-DIMM · Add 2nd stick later', keywords: ['16gb', 'ddr4'] },
+      { id: 'd4-32', name: '32GB DDR4 3200MHz U-DIMM', ddr: 'DDR4', gb: 32, price: 23166, spec: 'Dolgix Desktop RAM · Creator & Multi-tab', keywords: ['32gb', 'ddr4'] },
       { id: 'd5-16', name: '16GB (1×16GB) DDR5 5600MHz CL40', ddr: 'DDR5', gb: 16, price: 23600, spec: 'Starter DDR5 · Add 2nd stick later', keywords: ['16gb', 'ddr5'] },
-      { id: 'd5-32', name: '32GB (2×16GB) DDR5 6000MHz CL30/32', ddr: 'DDR5', gb: 32, price: 52000, spec: 'EXPO / XMP Sweet Spot · Low Latency', keywords: ['32gb', 'ddr5', '6000'] },
-      { id: 'd5-64', name: '64GB (2×32GB) DDR5 6000MHz CL30/36', ddr: 'DDR5', gb: 64, price: 119800, spec: 'Pro Kit · 4K Video, 3D & Local AI', keywords: ['64gb', 'ddr5'] }
+      { id: 'd5-32', name: '32GB (2×16GB) DDR5 6000MHz', ddr: 'DDR5', gb: 32, price: 58663, spec: 'Dual-channel Kit · EXPO / XMP Ready', keywords: ['32gb', 'ddr5', '6000'] },
+      { id: 'd5-64', name: '64GB (2×32GB) DDR5 6000MHz', ddr: 'DDR5', gb: 64, price: 166921, spec: 'Corsair Vengeance RGB RS · Pro / AI Kit', keywords: ['64gb', 'ddr5'] }
     ],
 
     storage: [
-      { id: 'nvme-500', name: 'XPG Gammix S60 512GB NVMe Gen4', tb: 0.5, price: 9900, spec: 'PCIe 4.0 · Fast OS & App Boot', keywords: ['500gb', '512gb', 'ssd'] },
-      { id: 'nvme-1t', name: 'WD Blue SN580 1TB NVMe Gen4', tb: 1, price: 14500, spec: 'PCIe 4.0 · Up to 4,150 MB/s · TLC', keywords: ['1tb', 'ssd', 'nvme'] },
-      { id: 'nvme-1t-pro', name: 'WD Black SN850X 1TB NVMe Gen4', tb: 1, price: 23500, spec: 'DRAM Cache · 7,300 MB/s Read', keywords: ['1tb pro', 'sn850x', 'samsung 990', '990 pro'] },
-      { id: 'nvme-2t', name: 'Crucial P3 Plus 2TB NVMe Gen4', tb: 2, price: 27100, spec: 'PCIe 4.0 · Up to 5,000 MB/s · Spacious', keywords: ['2tb', 'nvme', 'ssd'] },
-      { id: 'nvme-2t-pro', name: 'Samsung 990 PRO 2TB NVMe Gen4', tb: 2, price: 48400, spec: 'DRAM Cache · 7,450 MB/s · Studio Drive', keywords: ['990 pro', 'samsung', '2tb pro', 'sn850x 2tb'] },
-      { id: 'nvme-4t', name: 'WD Black SN850X 4TB NVMe Gen4', tb: 4, price: 69000, spec: '4TB Flagship · Video Archives & LLMs', keywords: ['4tb', 'nvme'] }
+      { id: 'nvme-500', name: 'Crucial P3 Plus 500GB NVMe Gen4', tb: 0.5, price: 12980, spec: 'PCIe 4.0 · Fast OS & App Boot', keywords: ['500gb', '512gb', 'ssd'] },
+      { id: 'nvme-1t', name: 'Crucial P3 Plus 1TB NVMe Gen4', tb: 1, price: 19999, spec: 'PCIe 4.0 · Up to 5,000 MB/s', keywords: ['1tb', 'ssd', 'nvme'] },
+      { id: 'nvme-1t-pro', name: 'Samsung 990 PRO 1TB NVMe Gen4', tb: 1, price: 29299, spec: 'DRAM Cache · 7,450 MB/s Read', keywords: ['1tb pro', 'sn850x', 'samsung 990', '990 pro'] },
+      { id: 'nvme-2t', name: 'Crucial P3 Plus 2TB NVMe Gen4', tb: 2, price: 32499, spec: 'PCIe 4.0 · Up to 5,000 MB/s · Spacious', keywords: ['2tb', 'nvme', 'ssd'] },
+      { id: 'nvme-2t-pro', name: 'Samsung 990 PRO 2TB NVMe Gen4', tb: 2, price: 63499, spec: 'DRAM Cache · 7,450 MB/s · Studio Drive', keywords: ['990 pro', 'samsung', '2tb pro', 'sn850x 2tb'] },
+      { id: 'nvme-4t', name: 'WD Black SN850X 4TB NVMe Gen4', tb: 4, price: 59000, spec: '4TB Flagship · Video Archives & LLMs', keywords: ['4tb', 'nvme'] }
     ],
 
     psu: [
-      { id: 'psu-450', name: 'Cooler Master MWE 450W V2 Bronze', watts: 450, price: 3790, spec: '450W · 80+ Bronze · Non-Modular', keywords: ['450w'] },
-      { id: 'psu-550', name: 'Cooler Master MWE 550W V3 ATX 3.1', watts: 550, price: 4350, spec: '550W · 80+ Bronze · ATX 3.1', keywords: ['550w'] },
-      { id: 'psu-650', name: 'Cooler Master MWE 650W V3 ATX 3.1', watts: 650, price: 5240, spec: '650W · 80+ Bronze · ATX 3.1', keywords: ['650w'] },
-      { id: 'psu-750', name: 'Corsair RM750e 750W Gold ATX 3.1', watts: 750, price: 9450, spec: '750W · Cybenetics Gold · Fully Modular', keywords: ['750w', 'gold', 'modular', 'corsair'] },
-      { id: 'psu-850', name: 'MSI MAG A850GL PCIE5 850W Gold', watts: 850, price: 9750, spec: '850W · 80+ Gold · 12V-2x6 · Modular', keywords: ['850w', 'gold', 'msi', 'corsair'] },
-      { id: 'psu-1000', name: 'Corsair RM1000e 1000W Gold ATX 3.1', watts: 1000, price: 14350, spec: '1000W · Cybenetics Gold · Flagship Ready', keywords: ['1000w', '1kw'] }
+      { id: 'psu-450', name: 'Cooler Master MWE 450W V2 Bronze', watts: 450, price: 3739, spec: '450W · 80+ Bronze · Non-Modular', keywords: ['450w'] },
+      { id: 'psu-550', name: 'Cooler Master MWE 550W V3 ATX 3.1', watts: 550, price: 4630, spec: '550W · 80+ Bronze · ATX 3.1', keywords: ['550w'] },
+      { id: 'psu-650', name: 'Cooler Master MWE 650W V3 ATX 3.1', watts: 650, price: 5499, spec: '650W · 80+ Bronze · ATX 3.1', keywords: ['650w'] },
+      { id: 'psu-750', name: 'Cooler Master MWE 750W V2 Gold', watts: 750, price: 9999, spec: '750W · 80+ Gold · Fully Modular', keywords: ['750w', 'gold', 'modular', 'corsair'] },
+      { id: 'psu-850', name: 'MSI MAG A850GL PCIE5 850W Gold', watts: 850, price: 12269, spec: '850W · 80+ Gold · 12V-2x6 · Modular', keywords: ['850w', 'gold', 'msi', 'corsair'] },
+      { id: 'psu-1000', name: 'Corsair RM1000e 1000W Gold ATX 3.1', watts: 1000, price: 15999, spec: '1000W · Cybenetics Gold · Flagship Ready', keywords: ['1000w', '1kw'] }
     ],
 
     cooler: [
@@ -107,16 +107,16 @@
       { id: 'cool-ag400', name: 'DeepCool AG400 120mm Air Cooler', maxTdp: 120, price: 2000, spec: '4 Heatpipes · Quiet 120mm PWM Fan', keywords: ['ag400', 'air cooler', 'quiet'] },
       { id: 'cool-ak620', name: 'DeepCool AK620 Dual-Tower Cooler', maxTdp: 200, price: 5100, spec: 'Dual Tower · Brushed Aluminum Top', keywords: ['ak620', 'dual tower', 'noctua', 'quiet', 'air'] },
       { id: 'cool-aio240', name: 'DeepCool LE520 240mm ARGB AIO', maxTdp: 220, price: 5420, spec: '240mm Liquid · Clean Minimal Pump', keywords: ['240mm', 'aio', 'liquid'] },
-      { id: 'cool-aio360', name: 'Arctic Liquid Freezer III 360mm AIO', maxTdp: 300, price: 9000, spec: '360mm Liquid · VRM Fan · Top Thermals', keywords: ['360mm', 'aio', 'liquid', 'arctic'] }
+      { id: 'cool-aio360', name: 'Arctic Liquid Freezer III Pro 360mm AIO', maxTdp: 300, price: 9879, spec: '360mm Liquid · VRM Fan · Top Thermals', keywords: ['360mm', 'aio', 'liquid', 'arctic'] }
     ],
 
     pcCase: [
       { id: 'case-budget', name: 'Ant Esports / Zebronics Airflow Mesh mATX', tier: 1, style: 'dark', price: 3000, spec: 'mATX · Perforated Front · Pre-installed Fans', keywords: ['budget case'] },
       { id: 'case-airflow', name: 'Antec CX800 ARGB Mid-Tower', tier: 2, style: 'dark', price: 5320, spec: 'Tempered Glass · High Airflow · ATX Ready', keywords: ['airflow', 'mesh'] },
-      { id: 'case-white', name: 'Antec C3 ARGB White Mid-Tower', tier: 3, style: 'white', price: 6750, spec: 'Matte White · Clean Cable Channels', keywords: ['white', 'white build', 'nzxt'] },
-      { id: 'case-compact', name: 'Lian Li A3-mATX Wood / Mesh Compact', tier: 3, style: 'compact', price: 7000, spec: 'Compact Footprint · Minimal Desk Presence', keywords: ['compact', 'small', 'sff', 'matx', 'lian li'] },
-      { id: 'case-minimal', name: 'Corsair Frame 4000D RS Matte', tier: 3, style: 'minimal', price: 8480, spec: 'Modular Studio Chassis · High Airflow', keywords: ['aesthetic', 'minimal', 'fractal', 'north', 'clean', 'corsair'] },
-      { id: 'case-flagship', name: 'Antec C8 Aluminum Full-Tower', tier: 4, style: 'minimal', price: 9000, spec: 'Dual-Chamber Showcase · 360mm AIO Ready', keywords: ['o11', 'lian li', 'showcase', 'flagship'] }
+      { id: 'case-white', name: 'Antec C3 ARGB White Mid-Tower', tier: 3, style: 'white', price: 8260, spec: 'Matte White · Clean Cable Channels', keywords: ['white', 'white build', 'nzxt'] },
+      { id: 'case-compact', name: 'Lian Li A3-mATX Wood / Mesh Compact', tier: 3, style: 'compact', price: 8499, spec: 'Compact Footprint · Minimal Desk Presence', keywords: ['compact', 'small', 'sff', 'matx', 'lian li'] },
+      { id: 'case-minimal', name: 'Corsair Frame 4000D RS ARGB', tier: 3, style: 'minimal', price: 8889, spec: 'Modular Studio Chassis · High Airflow', keywords: ['aesthetic', 'minimal', 'fractal', 'north', 'clean', 'corsair'] },
+      { id: 'case-flagship', name: 'Antec C8 Aluminum Full-Tower', tier: 4, style: 'minimal', price: 14009, spec: 'Dual-Chamber Showcase · 360mm AIO Ready', keywords: ['o11', 'lian li', 'showcase', 'flagship'] }
     ]
   };
 
@@ -938,7 +938,7 @@
         return `- ${meta.label.padEnd(12)}: ${pt.name} (${eff === 0 ? 'Included' : formatMoney(eff)})${tag}`;
       }),
       ``,
-      `Base prices are Dec 2026 Indian street estimates. Verify live pricing on Amazon, Flipkart, MDComputers, Vedant, or PrimeABGB.`,
+      `Base prices use verified Amazon.in snapshots (Q3–Q4 2026) with Dec 2026 Indian retail fallbacks. Verify live prices on Amazon.in, Flipkart, MDComputers, Vedant, or PrimeABGB.`,
       `Sent via pc·tech_tips Build Studio (@pctech_tips)`
     ].filter(line => line !== null);
     return lines.join('\n');
